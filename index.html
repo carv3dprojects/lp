@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carv 3D Projects | Projetos e Produtos Personalizados em Impressão 3D</title>
+  <meta name="description" content="Criação e fabricação de produtos personalizados em impressão 3D. Chaveiros funcionais, brindes corporativos, protótipos e projetos sob medida." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       PALETA E VARIÁVEIS DA MARCA (EDITÁVEL FACILMENTE)
+    ============================================================ */
+    :root {
+      --bg-principal: #141416;
+      --bg-secundario: #1e1e22;
+      --bg-card: #242429;
+      --cor-destaque: #f2551d;
+      --cor-destaque-hover: #ff6a35;
+      --cor-whatsapp: #25d366;
+      --cor-whatsapp-hover: #1ebe5d;
+      --texto-principal: #f4f4f6;
+      --texto-secundario: #a1a1aa;
+      --borda-sutil: rgba(255, 255, 255, 0.08);
+      --raio-borda: 14px;
+      --container-max: 1180px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-principal);
+      color: var(--texto-principal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .fonte-titulo {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.2;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       CABEÇALHO / NAVEGAÇÃO
+    ============================================================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(20, 20, 22, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--borda-sutil);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo img {
+      height: 52px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--texto-secundario);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--texto-principal);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--cor-destaque);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(242, 85, 29, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cor-destaque-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--cor-whatsapp);
+      color: #0b1f12;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.22);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--cor-whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: rgba(20, 20, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--texto-principal);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cor-destaque);
+      color: var(--cor-destaque);
+    }
+
+    /* ============================================================
+       BANNER HERO EM DESTAQUE NO TOPO
+    ============================================================ */
+    .hero-banner-section {
+      padding: 24px 0 48px;
+      background: linear-gradient(180deg, #18181b 0%, var(--bg-principal) 100%);
+      border-bottom: 1px solid var(--borda-sutil);
+    }
+
+    .hero-banner-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--borda-sutil);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      background: #141416;
+    }
+
+    .hero-banner-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      object-fit: cover;
+    }
+
+    .hero-banner-overlay {
+      position: absolute;
+      left: 36px;
+      bottom: 32px;
+      max-width: 520px;
+      z-index: 2;
+    }
+
+    .hero-subcopy {
+      color: #f4f4f6;
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ============================================================
+       SEÇÕES PADRÃO
+    ============================================================ */
+    section {
+      padding: 84px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 52px;
+    }
+
+    .section-tag {
+      color: var(--cor-destaque);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--texto-secundario);
+      font-size: 1.02rem;
+    }
+
+    /* ============================================================
+       PRODUTOS E SOLUÇÕES (SEM TABELA FIXA DE PREÇOS)
+    ============================================================ */
+    .produtos-section {
+      background-color: var(--bg-secundario);
+      border-top: 1px solid var(--borda-sutil);
+      border-bottom: 1px solid var(--borda-sutil);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--borda-sutil);
+      border-radius: var(--raio-borda);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(242, 85, 29, 0.5);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: rgba(242, 85, 29, 0.14);
+      color: var(--cor-destaque);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--texto-secundario);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .card-list {
+      list-style: none;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+      color: #d4d4d8;
+    }
+
+    .card-list li {
+      padding: 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-list li::before {
+      content: "•";
+      color: var(--cor-destaque);
+      font-weight: bold;
+    }
+
+    .card-link {
+      color: var(--cor-destaque);
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-link:hover {
+      color: var(--cor-destaque-hover);
+    }
+
+    .flex-banner {
+      margin-top: 40px;
+      background: linear-gradient(135deg, rgba(242, 85, 29, 0.14), rgba(36, 36, 41, 0.95));
+      border: 1px solid rgba(242, 85, 29, 0.35);
+      border-radius: var(--raio-borda);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .flex-banner h3 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .flex-banner p {
+      color: var(--texto-secundario);
+      font-size: 0.96rem;
+      max-width: 680px;
+    }
+
+    /* ============================================================
+       PORTFÓLIO VISUAL
+    ============================================================ */
+    .portfolio-showcase {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      background-color: var(--bg-secundario);
+      border: 1px solid var(--borda-sutil);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .portfolio-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portfolio-details {
+      padding: 36px 36px 36px 8px;
+    }
+
+    .portfolio-details h3 {
+      font-size: 1.65rem;
+      margin-bottom: 14px;
+    }
+
+    .portfolio-details p {
+      color: var(--texto-secundario);
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    .specs-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .specs-tags span {
+      background: var(--bg-card);
+      border: 1px solid var(--borda-sutil);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #e4e4e7;
+    }
+
+    /* ============================================================
+       VÍDEO INSTITUCIONAL
+    ============================================================ */
+    .video-section {
+      background-color: var(--bg-secundario);
+      border-top: 1px solid var(--borda-sutil);
+      border-bottom: 1px solid var(--borda-sutil);
+    }
+
+    .video-container {
+      max-width: 880px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--borda-sutil);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      background: #000;
+    }
+
+    .video-responsive {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+    }
+
+    .video-responsive iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ============================================================
+       COMO FUNCIONA (PROCESSO FLEXÍVEL)
+    ============================================================ */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--bg-secundario);
+      border: 1px solid var(--borda-sutil);
+      border-radius: var(--raio-borda);
+      padding: 28px;
+    }
+
+    .step-number {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--cor-destaque);
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      color: var(--texto-secundario);
+      font-size: 0.94rem;
+    }
+
+    /* ============================================================
+       BLOCO DE CONVERSÃO WHATSAPP (MÚLTIPLOS NÚMEROS)
+    ============================================================ */
+    .cta-box {
+      background: linear-gradient(135deg, #222227 0%, #19191d 100%);
+      border: 1px solid rgba(242, 85, 29, 0.4);
+      border-radius: 20px;
+      padding: 48px 36px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      margin-bottom: 14px;
+    }
+
+    .cta-box p {
+      color: var(--texto-secundario);
+      max-width: 640px;
+      margin: 0 auto 30px;
+      font-size: 1.03rem;
+    }
+
+    .whatsapp-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .contact-email {
+      font-size: 0.95rem;
+      color: var(--texto-secundario);
+    }
+
+    .contact-email a {
+      color: var(--texto-principal);
+      text-decoration: underline;
+    }
+
+    /* ============================================================
+       RODAPÉ E REDES SOCIAIS
+    ============================================================ */
+    footer {
+      background-color: #0f0f11;
+      border-top: 1px solid var(--borda-sutil);
+      padding: 52px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand img {
+      height: 54px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand p {
+      color: var(--texto-secundario);
+      font-size: 0.92rem;
+      max-width: 340px;
+    }
+
+    .footer-col h4 {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      color: var(--texto-principal);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      color: var(--texto-secundario);
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--cor-destaque);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--borda-sutil);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--texto-principal);
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--cor-destaque);
+      border-color: var(--cor-destaque);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--borda-sutil);
+      padding-top: 22px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--texto-secundario);
+    }
+
+    /* BOTÃO FLUTUANTE WHATSAPP */
+    .floating-wa {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      background-color: var(--cor-whatsapp);
+      color: #0b1f12;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.04);
+    }
+
+    /* ============================================================
+       RESPONSIVIDADE (TABLET E MOBILE)
+    ============================================================ */
+    @media (max-width: 960px) {
+      .portfolio-showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-details {
+        padding: 28px;
+      }
+
+      .cards-grid,
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-banner-section {
+        padding: 14px 0 32px;
+      }
+
+      .hero-banner-img {
+        aspect-ratio: 4 / 5;
+        min-height: auto;
+        object-fit: contain;
+      }
+
+      .hero-banner-overlay {
+        position: static;
+        max-width: 100%;
+        padding: 18px;
+        background: var(--bg-secundario);
+        border-top: 1px solid var(--borda-sutil);
+      }
+
+      .hero-banner-actions .btn,
+      .whatsapp-buttons .btn {
+        width: 100%;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .cards-grid,
+      .steps-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        padding: 36px 20px;
+      }
+
+      .floating-wa span {
+        display: none;
+      }
+
+      .floating-wa {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="brand-logo" aria-label="Carv 3D Projects">
+        <img src="3.png" alt="Logo Carv 3D Projects" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="#produtos">Produtos</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#video">Vídeo</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a href="https://wa.me/5541985189138?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Carv%203D%20Projects%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="btn btn-primary">
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- BANNER HERO RESPONSIVO (DESKTOP + MOBILE) -->
+  <section class="hero-banner-section">
+    <div class="container">
+      <div class="hero-banner-card">
+        <picture>
+          <source media="(max-width: 680px)" srcset="hero-banner-carv-mobile.jpeg" />
+          <img src="hero-banner-carv.jpeg" alt="Carv 3D Projects - Projetos 3D sob medida" class="hero-banner-img" />
+        </picture>
+        <div class="hero-banner-overlay">
+          <p class="hero-subcopy">
+            Chaveiros funcionais, brindes com sua logo e lotes sob medida — sem tabela engessada.
+          </p>
+          <div class="hero-banner-actions">
+            <a href="https://wa.me/5541985189138?text=Ol%C3%A1!%20Gostaria%20de%20cotar%20um%20projeto%203D%20personalizado%20com%20a%20Carv%203D%20Projects." target="_blank" rel="noopener" class="btn btn-whatsapp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              Pedir Orçamento no WhatsApp
+            </a>
+            <a href="#portfolio" class="btn btn-outline">Ver Portfólio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE OFERECEMOS (SEM TABELA DE PREÇOS FIXOS) -->
+  <section id="produtos" class="produtos-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">O Que Produzimos</span>
+        <h2>Soluções em 3D adaptadas ao seu projeto</h2>
+        <p>
+          Não trabalhamos com tabelas engessadas: cada peça varia conforme tamanho, acabamento, complexidade e quantidade do pedido. Escolha uma linha abaixo ou traga sua própria ideia.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Card 1 -->
+        <div class="card">
+          <div>
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            </div>
+            <h3>Chaveiros Funcionais & Temáticos</h3>
+            <p>Peças criativas que vão além do brinde comum, unindo utilidade no dia a dia e identidade visual marcante.</p>
+            <ul class="card-list">
+              <li>Chaveiro suporte de celular articulado</li>
+              <li>Mini skate com rodinhas móveis</li>
+              <li>Prancha de surf com quilhas e relevo</li>
+              <li>Modelos exclusivos para eventos e lojas</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/5541985189138?text=Ol%C3%A1!%20Tenho%20interesse%20em%20chaveiros%20personalizados%20da%20Carv%203D%20Projects." target="_blank" rel="noopener" class="card-link">
+            Cotar quantidade no WhatsApp →
+          </a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div>
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <h3>Brindes Corporativos & Identidade</h3>
+            <p>Destaque sua empresa com produtos personalizados em relevo 3D para clientes, equipes, feiras e ações promocionais.</p>
+            <ul class="card-list">
+              <li>Aplicação da sua logo ou frase</li>
+              <li>Displays de mesa, placas e organizadores</li>
+              <li>Condições especiais conforme o volume</li>
+              <li>Acabamento limpo e alta durabilidade</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/5561996976106?text=Ol%C3%A1!%20Quero%20fazer%20um%20or%C3%A7amento%20de%20brindes%20corporativos%20personalizados." target="_blank" rel="noopener" class="card-link">
+            Personalizar para minha marca →
+          </a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div>
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Projetos Abertos & Sob Medida</h3>
+            <p>Tem uma ideia, arquivo 3D ou necessidade específica? Desenvolvemos e fabricamos peças personalizadas do zero.</p>
+            <ul class="card-list">
+              <li>Prototipagem rápida e validação</li>
+              <li>Peças de reposição e suportes técnicos</li>
+              <li>Acessórios customizados e colecionáveis</li>
+              <li>Atendimento consultivo direto</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/5541985189138?text=Ol%C3%A1!%20Tenho%20uma%20ideia%20de%20projeto%20sob%20medida%20e%20queria%20avaliar%20com%20voc%C3%AAs." target="_blank" rel="noopener" class="card-link">
+            Enviar minha ideia agora →
+          </a>
+        </div>
+      </div>
+
+      <!-- Destaque de Flexibilidade -->
+      <div class="flex-banner">
+        <div>
+          <h3>Orçamento flexível conforme a sua demanda</h3>
+          <p>
+            Trabalhamos tanto com pedidos unitários e protótipos quanto com lotes maiores para empresas e eventos — quanto maior a quantidade, melhores as condições por unidade.
+          </p>
+        </div>
+        <a href="https://wa.me/5561996976106?text=Ol%C3%A1!%20Gostaria%20de%20simular%20valores%20para%20uma%20quantidade%20espec%C3%ADfica%20de%20pe%C3%A7as." target="_blank" rel="noopener" class="btn btn-primary">
+          Consultar Condições
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO DE EXEMPLOS -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Portfólio & Acabamento</span>
+        <h2>Precisão nos detalhes e personalização em relevo</h2>
+        <p>
+          Confira exemplos reais da linha de acessórios e chaveiros desenvolvidos pela Carv 3D Projects.
+        </p>
+      </div>
+
+      <div class="portfolio-showcase">
+        <div class="portfolio-image">
+          <img src="banner-portfolio.jpeg" alt="Linha de chaveiros 3D Carv: suporte de celular, mini skate e prancha de surf" />
+        </div>
+        <div class="portfolio-details">
+          <h3>Linha de Chaveiros Exclusivos Carv 3D</h3>
+          <p>
+            Cada peça é projetada para unir estética, resistência mecânica e funcionalidade. Personalizamos com a identidade visual da sua empresa, marca esportiva, oficina ou evento.
+          </p>
+          <div class="specs-tags">
+            <span>Suporte de Celular Articulado</span>
+            <span>Mini Skate Funcional</span>
+            <span>Prancha com Quilhas</span>
+            <span>Logo em Alto-Relevo</span>
+            <span>Argola Metálica Reforçada</span>
+          </div>
+          <a href="https://wa.me/5541985189138?text=Ol%C3%A1!%20Vi%20os%20modelos%20do%20portf%C3%B3lio%20(suporte%20de%20celular,%20skate%20e%20prancha)%20e%20quero%20saber%20mais." target="_blank" rel="noopener" class="btn btn-whatsapp">
+            Pedir Orçamento desses Modelos
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VÍDEO INSTITUCIONAL -->
+  <section id="video" class="video-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Vídeo Institucional</span>
+        <h2>Conheça a Carv 3D Projects na prática</h2>
+        <p>
+          Veja de perto a qualidade de acabamento, resistência e possibilidades criativas dos nossos projetos em impressão 3D.
+        </p>
+      </div>
+
+      <div class="video-container">
+        <div class="video-responsive">
+          <iframe
+            src="https://www.youtube.com/embed/wWMazCVAR-E"
+            title="Vídeo Institucional - Carv 3D Projects"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Processo Simples</span>
+        <h2>Do seu contato até a entrega das peças</h2>
+        <p>
+          Atendimento direto e sem burocracia para tirar seu projeto do papel com agilidade.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-number">01</span>
+          <h3>Você envia sua ideia ou logo</h3>
+          <p>Chame no WhatsApp informando o produto desejado, sua logo, referência visual ou a quantidade estimada.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-number">02</span>
+          <h3>Alinhamos projeto e orçamento</h3>
+          <p>Avaliamos as medidas, personalização e volume para apresentar uma proposta justa e alinhada ao seu objetivo.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-number">03</span>
+          <h3>Produção 3D e envio</h3>
+          <p>Após aprovação, iniciamos a fabricação com controle de acabamento e enviamos seu pedido pronto para uso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL DE CONVERSÃO -->
+  <section id="contato" style="padding-top: 20px;">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Pronto para criar seu projeto em 3D?</h2>
+        <p>
+          Fale diretamente com nossa equipe pelo WhatsApp. Atendimento ágil para tirar dúvidas, enviar sua logo ou cotar lotes personalizados.
+        </p>
+
+        <div class="whatsapp-buttons">
+          <a href="https://wa.me/5541985189138?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20Carv%203D%20Projects." target="_blank" rel="noopener" class="btn btn-whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            WhatsApp (41) 98518-9138
+          </a>
+
+          <a href="https://wa.me/5561996976106?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20Carv%203D%20Projects." target="_blank" rel="noopener" class="btn btn-whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            WhatsApp (61) 99697-6106
+          </a>
+        </div>
+
+        <div class="contact-email">
+          Prefere enviar arquivos por e-mail? <a href="mailto:carv3dprojects@gmail.com">carv3dprojects@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="3.png" alt="Carv 3D Projects" />
+          <p>
+            Projetos, protótipos e produtos personalizados em impressão 3D. Soluções sob medida para marcas, eventos e ideias exclusivas.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contatos Diretos</h4>
+          <ul>
+            <li><a href="https://wa.me/5541985189138" target="_blank" rel="noopener">WhatsApp: (41) 98518-9138</a></li>
+            <li><a href="https://wa.me/5561996976106" target="_blank" rel="noopener">WhatsApp: (61) 99697-6106</a></li>
+            <li><a href="mailto:carv3dprojects@gmail.com">carv3dprojects@gmail.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Redes Sociais</h4>
+          <div class="social-links">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/carv3dprojects/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram Carv 3D Projects" title="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/profile.php?id=61554958694488" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook Carv 3D Projects" title="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@carv3dprojects" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok Carv 3D Projects" title="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/channel/UCH22QNSklowV2Y0LqcOlEWw" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube Carv 3D Projects" title="YouTube">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 Carv 3D Projects. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a href="https://wa.me/5541985189138?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Carv%203D%20Projects%20e%20quero%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="floating-wa" aria-label="Falar no WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span>Orçamento Rápido</span>
+  </a>
+
+</body>
+</html>
